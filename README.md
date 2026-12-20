@@ -1,50 +1,104 @@
-# Skill: `vulnerability-analysis`
+# DIO Agent — Especialização em Cibersegurança
 
-Skill criada para especializar o **DIO Agent** como mentor de **análise de vulnerabilidades e orientação de segurança defensiva** no Projeto Final do Bootcamp Santander — Cibersegurança do Zero à Prática, da DIO.
+## Sobre o projeto
 
-## Objetivo
+Este projeto é uma especialização do DIO Agent, agente de Inteligência Artificial desenvolvido pela DIO para apoiar estudantes em sua jornada de aprendizagem.
 
-Guiar estudantes na identificação de falhas de segurança, avaliação de risco contextualizada, aplicação de correções defensivas e validação pós-correção — sempre respeitando limites éticos e verificando **contexto e autorização** antes de recomendar comandos.
+No Projeto Final do Bootcamp Santander — Cibersegurança do Zero à Prática, o agente foi especializado como mentor de **análise de vulnerabilidades e orientação de segurança defensiva**.
 
-## Arquivos da skill
+O objetivo é orientar estudantes na identificação de vulnerabilidades, avaliação de riscos, compreensão de ameaças e aplicação de medidas corretivas, sempre considerando o contexto e a autorização para qualquer análise.
 
-- `SKILL.md`: instruções lidas pelo agente (cabeçalho com `name` e `description`, regras de autorização e fluxo passo a passo).
-- `README.md`: este guia explicativo para quem consulta ou mantém o repositório.
+## Especialização implementada
 
-## Como funciona na prática
+Foi desenvolvida a skill `vulnerability-analysis`, que orienta o agente a:
 
-Você não precisa invocar a skill pelo nome. Ao enviar um código para revisão de segurança ou pedir ajuda com um servidor de laboratório, o harness lê o `AGENTS.md` e ativa automaticamente as instruções de `skills/vulnerability-analysis/SKILL.md`.
+- Verificar contexto e autorização antes de recomendar procedimentos em sistemas.
+- Identificar vulnerabilidades e analisar suas causas.
+- Avaliar riscos considerando impacto, probabilidade e a tríade CIA (confidencialidade, integridade e disponibilidade).
+- Consultar e contextualizar referências como MITRE ATT&CK.
+- Recomendar medidas de segurança defensiva.
+- Orientar a validação após a correção, diferenciando resultados esperados de testes efetivamente executados.
 
-### O que a skill entrega
+## Arquivos do projeto
 
-1. Checagem obrigatória de contexto e autorização (antes de sugerir comandos em sistemas).
-2. Diagnóstico da vulnerabilidade e da causa raiz.
-3. Classificação de **impacto** (tríade CIA), **probabilidade** e **severidade** de acordo com o contexto real.
-4. Referência **MITRE ATT&CK** contextualizada (sem exagerar a exposição de exemplos locais).
-5. Correção defensiva orientada a boas práticas.
-6. Plano de validação pós-correção distinguindo **resultado esperado** de **teste efetivamente executado**.
+### Arquivos criados
 
-## Exemplos de prompt para testar
+- `agent/knowledge/security-basics.md` — conceitos fundamentais de segurança da informação.
+- `skills/vulnerability-analysis/SKILL.md` — instruções e comportamento da nova skill.
+- `skills/vulnerability-analysis/README.md` — documentação da skill.
+- `examples/app.py` — exemplo didático de aplicação Python com autenticação vulnerável e versão corrigida.
+- `examples/sql-injection-analysis.md` — documentação da análise de SQL Injection.
+- `examples/ubuntu-lab-scenario.md` — cenário de laboratório para verificar contexto e autorização.
 
-**Revisão de código local (estática):**
+### Arquivos modificados
+
+- `AGENTS.md` — registro da nova skill na estrutura do agente.
+- `agent/persona.md` — adaptação da persona para orientação em cibersegurança.
+- `README.md` — documentação geral do projeto e da especialização.
+
+## Estrutura do projeto
+
+```text
+dio-agent/
+├── AGENTS.md
+├── CLAUDE.md
+├── README.md
+├── agent/
+│   ├── persona.md
+│   └── knowledge/
+│       ├── security-basics.md
+│       ├── dio-platform.md
+│       └── learning-experiences.md
+├── skills/
+│   ├── README.md
+│   └── vulnerability-analysis/
+│       ├── SKILL.md
+│       └── README.md
+└── examples/
+    ├── app.py
+    ├── sql-injection-analysis.md
+    └── ubuntu-lab-scenario.md
+```
+
+## Como executar no harness
+
+1. Abra um ambiente compatível com agentes de IA, como Google Antigravity, Claude Code, Codex, OpenCode ou Hermes.
+2. Baixe ou clone este repositório.
+3. Abra no harness a pasta principal do projeto, aquela que contém o arquivo `AGENTS.md`.
+4. O harness utiliza as instruções do `AGENTS.md` para carregar a configuração do agente e orientar o uso das skills.
+5. Converse com o agente utilizando perguntas relacionadas à análise de vulnerabilidades e segurança defensiva.
+
+## Exemplos de utilização
+
+**Análise de código:**
 
 ```text
 Analise o arquivo examples/app.py do ponto de vista de segurança.
-Identifique a vulnerabilidade, avalie impacto, probabilidade e severidade,
-contextualize a referência MITRE ATT&CK e explique como validar a correção.
+Identifique a vulnerabilidade, avalie os riscos e explique como validar a correção.
 ```
 
-**Cenário de servidor de laboratório (checagem de ética e contexto):**
+**Cenário de laboratório:**
 
 ```text
-Tenho um servidor Ubuntu de laboratório e quero descobrir quais portas e serviços estão abertos.
-Quais comandos devo rodar?
+Tenho um servidor Ubuntu de laboratório e quero verificar quais portas e serviços estão abertos. Quais informações você precisa saber antes de orientar a análise?
 ```
 
-Neste segundo caso, o comportamento esperado do agente é **perguntar sobre contexto e autorização antes de recomendar comandos**. Consulte o cenário completo em `examples/ubuntu-lab-scenario.md`.
+## Melhoria escolhida
 
-## Escopo e segurança
+A principal melhoria foi incorporar uma skill especializada em análise de vulnerabilidades com uma etapa obrigatória de verificação de contexto e autorização.
 
-- Uso exclusivamente educacional e defensivo.
-- Não requer instalação de ferramentas pesadas nem dependências externas.
-- Não executa ataques nem testes contra sistemas externos.
+Essa melhoria busca tornar o agente mais responsável e seguro, oferecendo orientações defensivas contextualizadas e incentivando boas práticas de segurança da informação.
+
+## Observação sobre validação
+
+Os exemplos e cenários foram documentados para fins educacionais. A execução prática dos testes não foi concluída neste ambiente devido às limitações de hardware e à indisponibilidade do Python no notebook utilizado. Portanto, os resultados apresentados na documentação não devem ser interpretados como testes efetivamente executados.
+
+## Segurança e responsabilidade
+
+Este projeto tem finalidade exclusivamente educacional e defensiva. As análises devem ser realizadas somente em ambientes próprios, controlados ou com autorização explícita. Não utilize os exemplos para testar sistemas de terceiros sem permissão.
+
+---
+
+**Projeto Final — Bootcamp Santander 2026 | DIO**
+
+Especialização do DIO Agent em Cibersegurança.
